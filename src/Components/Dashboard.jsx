@@ -4,6 +4,7 @@ import { useDispatch, useSelector } from "react-redux";
 
 import { logout } from "../Redux/LoginSlice";
 import { fetchEmails } from "../Redux/EmailSlice";
+import { apiUrl } from "../api";
 
 import Sidebar from "./Sidebar";
 import Inbox from "./Inbox";
@@ -41,7 +42,7 @@ export default function Dashboard() {
       setConnecting(true);
 
       const response = await fetch(
-        `${import.meta.env.VITE_API_URL}/api/gmail/connect`,
+        apiUrl("api/gmail/connect"),
         {
           headers: {
             Authorization: `Bearer ${token}`,

@@ -1,12 +1,13 @@
 
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
+import { apiUrl } from "../api";
 
 export const sendChatMessage = createAsyncThunk(
   "ai/sendChatMessage",
   async (message, { rejectWithValue }) => {
     try {
       const response = await fetch(
-        `${import.meta.env.VITE_API_URL}/api/ai/chat`,
+        apiUrl("api/ai/chat"),
         {
           method: "POST",
           headers: {

@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
+import { apiUrl } from "../api";
 
 export default function EmailDetails() {
   const email = useSelector((state) => state.email.selectedEmail);
@@ -31,7 +32,7 @@ export default function EmailDetails() {
       setSuccess("");
 
       const response = await fetch(
-        `${import.meta.env.VITE_API_URL}/api/ai/email-reply`,
+        apiUrl("api/ai/email-reply"),
         {
           method: "POST",
           headers: {
@@ -85,7 +86,7 @@ export default function EmailDetails() {
       setSuccess("");
 
       const response = await fetch(
-        `${import.meta.env.VITE_API_URL}/api/gmail/reply`,
+        apiUrl("api/gmail/reply"),
         {
           method: "POST",
           headers: {

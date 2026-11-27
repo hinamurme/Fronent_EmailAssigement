@@ -1,5 +1,6 @@
 
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
+import { apiUrl } from "../api";
 
 export const fetchEmails = createAsyncThunk(
   "email/fetchEmails",
@@ -8,7 +9,7 @@ export const fetchEmails = createAsyncThunk(
       const token = thunkAPI.getState().login.token;
 
       const response = await fetch(
-        `${import.meta.env.VITE_API_URL}/api/gmail/emails`,
+        apiUrl("api/gmail/emails"),
         {
           headers: {
             Authorization: `Bearer ${token}`,

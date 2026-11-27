@@ -1,12 +1,13 @@
 
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
+import { apiUrl } from "../api";
 
 export const LoginUser = createAsyncThunk(
   "login/LoginUser",
   async (userData, thunkAPI) => {
     try {
       const response = await fetch(
-        `${import.meta.env.VITE_API_URL}api/auth/login`,
+        apiUrl("api/auth/login"),
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
